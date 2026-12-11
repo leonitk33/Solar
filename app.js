@@ -1,12 +1,18 @@
-const TOKEN='pk.eyJ1IjoibGVvbml0a3Jhc25pcWk3NzIiLCJhIjoiY214aTlsZHFjMDk0'+'ejJ4cXI2YjM4eGEyeCJ9.p8INttu-wI2u43oHj6fFig';
-const map=L.map('map').setView([42.6629,21.1655],8);
-const mb=s=>L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/'+s+'/tiles/512/{z}/{x}/{y}@2x?access_token='+TOKEN,{tileSize:512,zoomOffset:-1,maxZoom:22,attribution:'© Mapbox © OpenStreetMap'});
-const sat=mb('satellite-streets-v12').addTo(map);
-const str=mb('streets-v12');
-const esri=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:22});
-L.control.layers({'Mapbox Satelit':sat,'Mapbox Hartë':str,'Esri Satelit':esri}).addTo(map);
-let pts=[],poly=null,marks=[],areaPlan=0;
-map.on('click',e=>addPt(e.latlng));
+const T1='pk.eyJ1IjoibGVvbml0a3Jhc25pcWk3NzIiLCJhIjoiY214aTlsZHFjMDk0',T2='ejJ4cXI2YjM4eGEyeCJ9.p8INttu-wI2u43oHj6fFig',TOKEN=T1+T2;
+const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([42.6629,21.1655],8);
+const mb=s=>L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/'+s+'/tiles/512/{z}/{x}/{y}@2x?access_token='+TOKEN,{tileSize:512,zoomOffset:-1,maxZoom:22});
+const sat=mb('satellite-streets-v12').addTo(map),str=mb('streets-v12');
+let isSat=true,drawing=false,pts=[],poly=null,marks=[],areaPlan=0;
+const $=id=>document.getElementById(id);
+function toggleLayer(){isSat=!isSat;map.removeLayer(isSat?str:sat);(isSat?sat:str).addTo(map)}
+function toggleSheet(){$('sheet').classList.toggle('open')}
+function toggleDraw(){
+  drawing=!drawing;
+  $('dbtn').classList.toggle('on',drawing);
+  $('hint').style.display=drawing?'block':'none';
+  $('sheet').classList.toggle('open',!drawing);
+}
+map.on('click',e=>{if(drawing)addPt(e.latlng)});
 function addPt(ll){
   pts.push([ll.lat,ll.lng]);
   const m=L.marker(ll,{draggable:true,icon:L.divIcon({className:'pt',iconSize:[18,18]})}).addTo(map);
@@ -15,7 +21,7 @@ function addPt(ll){
 }
 function draw(){
   if(poly)map.removeLayer(poly);
-  poly=pts.length>1?L.polygon(pts,{color:'#f5a623'}).addTo(map):null;
+  poly=pts.length>1?L.polygon(pts,{color:'#e11d2a'}).addTo(map):null;
   areaPlan=polyArea(pts);calc();
 }
 function undo(){if(!pts.length)return;pts.pop();map.removeLayer(marks.pop());draw()}
@@ -28,7 +34,7 @@ function polyArea(p){
   return Math.abs(s)/2;
 }
 async function search(){
-  const q=document.getElementById('q').value;if(!q)return;
+  const q=$('q').value;if(!q)return;
   try{
     const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q));
     const d=await r.json();
@@ -36,8 +42,8 @@ async function search(){
   }catch(e){alert('Gabim në kërkim')}
 }
 function locate(){map.locate({setView:true,maxZoom:19})}
-const v=id=>+document.getElementById(id).value||0;
-const set=(id,t)=>document.getElementById(id).textContent=t;
+const v=id=>+$(id).value||0;
+const set=(id,t)=>$(id).textContent=t;
 const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
 function calc(){
   const area=areaPlan/Math.cos(v('tilt')*Math.PI/180);
