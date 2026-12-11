@@ -7,14 +7,46 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
 </head>
 <body>
 <div id="map"></div>
 <div class="top"><input id="q" placeholder="Kërko adresën..."><button onclick="search()">🔍</button><button onclick="locate()">📍</button></div>
-<div class="side"><button onclick="toggleLayer()">🛰</button><button id="dbtn" onclick="toggleDraw()">✏️</button></div>
+<div class="side"><button onclick="show('menu')">☰</button><button id="dbtn" onclick="toggleDraw()">✏️</button><button id="ubtn" onclick="openAuth()">👤</button></div>
 <div id="hint">Kliko këndet e çatisë · shtyp ✏️ kur mbaron</div>
+<div id="info"></div>
+
+<div class="modal" id="menu"><div class="mc">
+<h3>Opsionet</h3>
+<div class="sec">HARTA</div>
+<label class="r"><span>🛰 Satelit (Mapbox)</span><input type="radio" name="ml" value="sat" checked onchange="setLayer(this.value)"></label>
+<label class="r"><span>🗺 Hartë (Mapbox)</span><input type="radio" name="ml" value="str" onchange="setLayer(this.value)"></label>
+<label class="r"><span>🛰 Satelit (Esri)</span><input type="radio" name="ml" value="esri" onchange="setLayer(this.value)"></label>
+<div class="sec">ANALIZA NË QENDËR TË HARTËS</div>
+<label class="r"><span>🌤 Moti dhe era</span><input type="checkbox" class="sw" id="t_w" onchange="upd()"></label>
+<label class="r"><span>🌫 Cilësia e ajrit (AQI)</span><input type="checkbox" class="sw" id="t_a" onchange="upd()"></label>
+<label class="r"><span>☀️ Rrezatimi diellor real</span><input type="checkbox" class="sw" id="t_s" onchange="upd()"></label>
+<label class="r"><span>⚡ Përdor prodhimin real në llogaritje</span><input type="checkbox" class="sw" id="t_u" onchange="if(this.checked)document.getElementById('t_s').checked=true;upd();calc()"></label>
+<div class="sec">LOKACIONI</div>
+<button class="rb" onclick="iso('driving')">🚗 Qasja: 15 min me makinë</button>
+<button class="rb" onclick="iso('walking')">🚶 Qasja: 15 min në këmbë</button>
+<button class="gr" onclick="clearIso()">Hiq zonën</button>
+<button class="go" onclick="hide('menu')">Mbyll</button>
+</div></div>
+
+<div class="modal" id="auth"><div class="mc">
+<h3>Hyr / Regjistrohu</h3>
+<input id="em" type="email" placeholder="Email">
+<input id="ps" type="password" placeholder="Fjalëkalimi">
+<button class="go" onclick="signIn()">Hyr</button>
+<button class="gr" onclick="signUp()">Regjistrohu</button>
+<button class="gr" id="outb" onclick="signOut()" style="display:none">Dil</button>
+<div id="amsg"></div>
+<button class="gr" onclick="hide('auth')">Mbyll</button>
+</div></div>
+
 <div class="sheet" id="sheet">
-<div class="handle" onclick="toggleSheet()"><i></i>
+<div class="handle" id="handle"><i></i>
 <div class="sum"><span><b id="np">0</b>panele</span><span><b id="kw">0</b>kW</span><span><b id="cost">0 €</b>montimi</span></div></div>
 <div class="body">
 <div>Sipërfaqja e çatisë: <b id="area">0</b> m²</div>
@@ -37,10 +69,10 @@
 </div>
 <p id="co2" style="font-size:13px"></p>
 <div id="warn"></div>
-<p class="note">Vlerësim i përafërt, jo ofertë. 1250 kWh/kW në vit, 70% e çatisë e përdorshme, 2 m² për panel. © Mapbox © OpenStreetMap</p>
+<p class="note">Vlerësim i përafërt, jo ofertë. 1250 kWh/kW në vit (ose vlera reale nëse e aktivizon), 70% e çatisë e përdorshme, 2 m² për panel. © Mapbox © OpenStreetMap · Open-Meteo</p>
 </div>
 </div>
 <script src="app.js"></script>
-<script src="logo.js"></script>  
+<script src="logo.js"></script>
 </body>
 </html>
