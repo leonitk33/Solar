@@ -12,7 +12,7 @@
 <body>
 <div id="map"></div>
 <div class="top"><input id="q" placeholder="Kërko adresën..."><button onclick="search()">🔍</button><button onclick="locate()">📍</button></div>
-<div class="side"><button onclick="show('menu')">☰</button><button id="dbtn" onclick="toggleDraw()">✏️</button><button id="ubtn" onclick="openAuth()">👤</button></div>
+<div class="side"><button onclick="show('menu')">☰</button><button id="dbtn" onclick="toggleDraw()">✏️</button><button id="ubtn" onclick="show('welcome')">👤</button></div>
 <div id="hint">Kliko këndet e çatisë · shtyp ✏️ kur mbaron</div>
 <div id="info"></div>
 
@@ -24,42 +24,42 @@
 <label class="r"><span>🛰 Satelit (Esri)</span><input type="radio" name="ml" value="esri" onchange="setLayer(this.value)"></label>
 <div class="sec">ANALIZA NË QENDËR TË HARTËS</div>
 <label class="r"><span>🌤 Moti dhe era</span><input type="checkbox" class="sw" id="t_w" onchange="upd()"></label>
-<label class="r"><span>🌫 Cilësia e ajrit (AQI)</span><input type="checkbox" class="sw" id="t_a" onchange="upd()"></label>
 <label class="r"><span>☀️ Rrezatimi diellor real</span><input type="checkbox" class="sw" id="t_s" onchange="upd()"></label>
-<label class="r"><span>⚡ Përdor prodhimin real në llogaritje</span><input type="checkbox" class="sw" id="t_u" onchange="if(this.checked)document.getElementById('t_s').checked=true;upd();calc()"></label>
-<div class="sec">LOKACIONI</div>
-<button class="rb" onclick="iso('driving')">🚗 Qasja: 15 min me makinë</button>
-<button class="rb" onclick="iso('walking')">🚶 Qasja: 15 min në këmbë</button>
-<button class="gr" onclick="clearIso()">Hiq zonën</button>
-<button class="go" onclick="hide('menu')">Mbyll</button>
+<label class="r"><span>⚡ Përdor prodhimin real</span><input type="checkbox" class="sw" id="t_u" onchange="if(this.checked)document.getElementById('t_s').checked=true;upd();calc()"></label>
+<button class="gr" onclick="hide('menu')">Mbyll</button>
 </div></div>
 
-<div class="modal" id="auth"><div class="mc">
-<h3>Hyr / Regjistrohu</h3>
+<div id="welcome">
+<div style="font-size:64px">☀️</div>
+<h1>Solar Kosovë</h1>
+<p>Llogarit panelet diellore për çatinë tënde</p>
 <input id="em" type="email" placeholder="Email">
 <input id="ps" type="password" placeholder="Fjalëkalimi">
-<button class="go" onclick="signIn()">Hyr</button>
-<button class="gr" onclick="signUp()">Regjistrohu</button>
-<button class="gr" id="outb" onclick="signOut()" style="display:none">Dil</button>
-<div id="amsg"></div>
-<button class="gr" onclick="hide('auth')">Mbyll</button>
-</div></div>
+<button onclick="signIn()">Hyr</button>
+<button onclick="signUp()">Regjistrohu</button>
+<button id="outb" onclick="signOut()" style="display:none">Dil</button>
+<button class="go" onclick="hide('welcome')">Vazhdo pa llogari →</button>
+<div id="wmsg"></div>
+</div>
 
 <div class="sheet" id="sheet">
 <div class="handle" id="handle"><i></i>
 <div class="sum"><span><b id="np">0</b>panele</span><span><b id="kw">0</b>kW</span><span><b id="cost">0 €</b>montimi</span></div></div>
 <div class="body">
-<div>Sipërfaqja e çatisë: <b id="area">0</b> m²</div>
+<div>Sipërfaqja e çatisë: <b id="area">0</b> m² · inverteri: <b id="inv">0</b> kW</div>
 <div class="btns"><button onclick="undo()">↩ Zhbëj</button><button onclick="clearPoly()">🗑 Fshi</button></div>
 <div class="row">
 <div><label>Pjerrësia (°)</label><input id="tilt" type="number" value="25" oninput="calc()"></div>
 <div><label>Drejtimi</label><select id="ori" onchange="calc()"><option value="1">Jug</option><option value="0.95">Juglindje/Jugperëndim</option><option value="0.85">Lindje/Perëndim</option><option value="0.6">Veri</option></select></div>
+<div><label>Hija (%)</label><input id="shade" type="number" value="5" oninput="calc()"></div>
+<div><label>Paneli (W)</label><input id="pw" type="number" value="450" oninput="calc()"></div>
 <div><label>Vera (kWh/muaj)</label><input id="sum" type="number" value="250" oninput="calc()"></div>
 <div><label>Dimri (kWh/muaj)</label><input id="win" type="number" value="600" oninput="calc()"></div>
-<div><label>Paneli (W)</label><input id="pw" type="number" value="450" oninput="calc()"></div>
-<div><label>Montimi (€/kW)</label><input id="price" type="number" value="900" oninput="calc()"></div>
 <div><label>Rryma (€/kWh)</label><input id="tar" type="number" step="0.01" value="0.09" oninput="calc()"></div>
 <div><label>Bateria</label><select id="bat" onchange="calc()"><option value="0">Pa bateri</option><option value="5">5 kWh</option><option value="10">10 kWh</option></select></div>
+<div><label>Paneli (€/copë)</label><input id="pp" type="number" value="130" oninput="calc()"></div>
+<div><label>Inverteri (€/kW)</label><input id="pi" type="number" value="130" oninput="calc()"></div>
+<div><label>Montimi (€/kW)</label><input id="pm" type="number" value="450" oninput="calc()"></div>
 </div>
 <div class="res" style="margin-top:10px">
 <div><b id="prod">0</b><small>kWh/vit prodhim</small></div>
@@ -67,11 +67,20 @@
 <div><b id="sav">0</b><small>kursim</small></div>
 <div><b id="pay">-</b><small>kthimi i parave</small></div>
 </div>
-<p id="co2" style="font-size:13px"></p>
+<p style="margin:12px 0 0;font-size:13px"><b>Prodhimi mujor</b> <span style="color:#b45309">■</span> prodhim <span>■</span> harxhim</p>
+<div class="chart" id="chart"></div><div class="mn" id="mn"></div>
+<div class="btns"><button onclick="offer()" style="background:#0b2a4a;color:#fff">📄 Oferta PDF</button></div>
 <div id="warn"></div>
-<p class="note">Vlerësim i përafërt, jo ofertë. 1250 kWh/kW në vit (ose vlera reale nëse e aktivizon), 70% e çatisë e përdorshme, 2 m² për panel. © Mapbox © OpenStreetMap · Open-Meteo</p>
+<p class="note">Vlerësim i përafërt, jo ofertë. 70% hapësirë e çatisë, 1250 kWh/kW në vit. Çmimet janë vlerësime. © Mapbox © OpenStreetMap · Open-Meteo</p>
 </div>
 </div>
+
+<div id="offer"><h2>☀️ Oferta solare</h2>
+<input id="cn" placeholder="Emri i klientit" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px">
+<div id="ob"></div>
+<button onclick="window.print()" style="background:#0b2a4a;color:#fff">🖨 Printo / PDF</button>
+<button onclick="document.getElementById('offer').style.display='none'">Mbyll</button>
+<p class="note">Në iPhone: shtyp Share → Print, ose Share → Save as PDF.</p></div>
 <script src="app.js"></script>
 <script src="logo.js"></script>
 </body>
