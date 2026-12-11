@@ -2,28 +2,26 @@
 <html lang="sq">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panele Solare Kosovë</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar Kosovë</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-<header>☀️ Kalkulatori Solar – Kosovë</header>
-<div class="bar"><input id="q" placeholder="Kërko adresën"><button onclick="search()">Kërko</button><button onclick="locate()">📍</button></div>
 <div id="map"></div>
-<div class="card">
-<b>1. Çatia</b>: kliko 4 këndet. Pikat mund t'i tërheqësh.<br>
-Sipërfaqja: <b id="area">0</b> m²
-<div class="btns"><button class="g" onclick="undo()">↩ Zhbëj</button><button class="g" onclick="clearPoly()">🗑 Fshi</button></div>
+<div class="top"><input id="q" placeholder="Kërko adresën..."><button onclick="search()">🔍</button><button onclick="locate()">📍</button></div>
+<div class="side"><button onclick="toggleLayer()">🛰</button><button id="dbtn" onclick="toggleDraw()">✏️</button></div>
+<div id="hint">Kliko këndet e çatisë · shtyp ✏️ kur mbaron</div>
+<div class="sheet" id="sheet">
+<div class="handle" onclick="toggleSheet()"><i></i>
+<div class="sum"><span><b id="np">0</b>panele</span><span><b id="kw">0</b>kW</span><span><b id="cost">0 €</b>montimi</span></div></div>
+<div class="body">
+<div>Sipërfaqja e çatisë: <b id="area">0</b> m²</div>
+<div class="btns"><button onclick="undo()">↩ Zhbëj</button><button onclick="clearPoly()">🗑 Fshi</button></div>
 <div class="row">
 <div><label>Pjerrësia (°)</label><input id="tilt" type="number" value="25" oninput="calc()"></div>
-<div><label>Drejtimi i çatisë</label><select id="ori" onchange="calc()"><option value="1">Jug</option><option value="0.95">Juglindje/Jugperëndim</option><option value="0.85">Lindje/Perëndim</option><option value="0.6">Veri</option></select></div>
-</div>
-</div>
-<div class="card">
-<b>2. Harxhimi dhe çmimet</b>
-<div class="row">
+<div><label>Drejtimi</label><select id="ori" onchange="calc()"><option value="1">Jug</option><option value="0.95">Juglindje/Jugperëndim</option><option value="0.85">Lindje/Perëndim</option><option value="0.6">Veri</option></select></div>
 <div><label>Vera (kWh/muaj)</label><input id="sum" type="number" value="250" oninput="calc()"></div>
 <div><label>Dimri (kWh/muaj)</label><input id="win" type="number" value="600" oninput="calc()"></div>
 <div><label>Paneli (W)</label><input id="pw" type="number" value="450" oninput="calc()"></div>
@@ -31,21 +29,16 @@ Sipërfaqja: <b id="area">0</b> m²
 <div><label>Rryma (€/kWh)</label><input id="tar" type="number" step="0.01" value="0.09" oninput="calc()"></div>
 <div><label>Bateria</label><select id="bat" onchange="calc()"><option value="0">Pa bateri</option><option value="5">5 kWh</option><option value="10">10 kWh</option></select></div>
 </div>
-</div>
-<div class="card">
-<b>3. Rezultati</b>
-<div class="res" style="margin-top:8px">
-<div><b id="np">0</b><small>panele</small></div>
-<div><b id="kw">0</b><small>kW total</small></div>
+<div class="res" style="margin-top:10px">
 <div><b id="prod">0</b><small>kWh/vit prodhim</small></div>
 <div><b id="need">0</b><small>kWh/vit harxhim</small></div>
 <div><b id="sav">0</b><small>kursim</small></div>
 <div><b id="pay">-</b><small>kthimi i parave</small></div>
-<div class="big"><b id="cost">0 €</b><small>çmimi i përafërt i montimit</small></div>
 </div>
 <p id="co2" style="font-size:13px"></p>
 <div id="warn"></div>
-<p style="font-size:12px;color:#666">Vlerësim i përafërt: 1250 kWh/kW në vit, 70% e çatisë e përdorshme, 2 m² për panel, bateria 350 €/kWh.</p>
+<p class="note">Vlerësim i përafërt, jo ofertë. 1250 kWh/kW në vit, 70% e çatisë e përdorshme, 2 m² për panel. © Mapbox © OpenStreetMap</p>
+</div>
 </div>
 <script src="app.js"></script>
 </body>
