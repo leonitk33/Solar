@@ -1,22 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="sq">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Solar">
 <title>Panele Solare Kosovë</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f4f6f8;color:#1a2530}
-header{background:#f5a623;padding:12px 16px;font-weight:700;font-size:18px}
-#map{height:48vh;width:100%}
-.bar{display:flex;gap:6px;padding:8px;background:#fff}
-.bar input{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:16px}
-button{padding:8px 12px;border:0;border-radius:6px;background:#1a73e8;color:#fff;font-size:14px}
-button.g{background:#888}
-.card{background:#fff;margin:10px;padding:12px;border-radius:10px;box-shadow:0 1px 3px #0002}
-label{display
+</head>
+<body>
+<header>☀️ Kalkulatori i Paneleve Solare – Kosovë</header>
+<div class="bar"><input id="q" placeholder="Kërko adresën (p.sh. Prizren)"><button onclick="search()">Kërko</button><button class="g" onclick="clearPoly()">Fshi</button></div>
+<div id="map"></div>
+<div class="card">
+<b>1. Çatia</b>: kliko mbi hartë në kënde të çatisë.<br>
+Sipërfaqja: <b id="area">0</b> m²
+<label>Pjerrësia e çatisë (°)</label>
+<input id="tilt" type="number" value="25" oninput="calc()">
+</div>
+<div class="card">
+<b>2. Harxhimi i rrymës</b> (kWh në muaj)
+<div class="row">
+<div><label>Vera</label><input id="sum" type="number" value="250" oninput="calc()"></div>
+<div><label>Dimri</label><input id="win" type="number" value="600" oninput="calc()"></div>
+</div>
+<div class="row">
+<div><label>Fuqia e panelit (W)</label><input id="pw" type="number" value="450" oninput="calc()"></div>
+<div><label>Çmimi (€/kW)</label><input id="price" type="number" value="900" oninput="calc()"></div>
+</div>
+</div>
+<div class="card">
+<b>3. Rezultati</b>
+<div class="res" style="margin-top:8px">
+<div><b id="np">0</b><small>panele</small></div>
+<div><b id="kw">0</b><small>kW total</small></div>
+<div><b id="prod">0</b><small>kWh/vit prodhim</small></div>
+<div><b id="need">0</b><small>kWh/vit harxhim</small></div>
+<div class="big"><b id="cost">0 €</b><small>çmimi i përafërt i montimit</small></div>
+</div>
+<div id="warn"></div>
+<p style="font-size:12px;color:#666">Vlerësim i përafërt: 1250 kWh/kW në vit, 70% e çatisë e përdorshme, 2 m² për panel.</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
