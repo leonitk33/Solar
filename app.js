@@ -140,3 +140,19 @@ wl();
 async function signUp(){if(!sb)return wl();const r=await sb.auth.signUp({email:$('em').value,password:$('ps').value});set('wmsg',r.error?r.error.message:'Kontrollo email-in për ta konfirmuar llogarinë.')}
 async function signIn(){if(!sb)return wl();const r=await sb.auth.signInWithPassword({email:$('em').value,password:$('ps').value});if(r.error)return set('wmsg',r.error.message);user=r.data.user;wl();hide('welcome')}
 async function signOut(){if(!sb)return;await sb.auth.signOut();user=null;wl()}
+/* Hyrja me link në email */
+(function(){
+  const b=$('welcome').querySelectorAll('button');
+  b[0].style.display='none';
+  b[1].textContent='Dërgo linkun në email';
+  $('ps').style.display='none';
+})();
+async function signUp(){
+  if(!sb)return wl();
+  const e=$('em').value.trim();
+  if(!e)return set('wmsg','Shkruaj email-in.');
+  set('wmsg','Duke dërguar...');
+  const r=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:'https://leonitk33.github.io/Solar/'}});
+  set('wmsg',r.error?r.error.message:'Linku u dërgua. Hap email-in (edhe Spam) dhe shtyp linkun.');
+}
+if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=(s&&s.user)||null;wl();if(user)hide('welcome')});
