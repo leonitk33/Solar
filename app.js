@@ -1,5 +1,5 @@
 const T1='pk.eyJ1IjoibGVvbml0a3Jhc25pcWk3NzIiLCJhIjoiY214aTlsZHFjMDk0',T2='ejJ4cXI2YjM4eGEyeCJ9.p8INttu-wI2u43oHj6fFig',TOKEN=T1+T2;
-const SB_URL='',SB_KEY='';
+const SB_URL='https://skgrqvavvyufkmanpqan.supabase.co',SB_KEY='sb_publishable_tfZxG1UFOF2GRQIj5XI_Og_880hUwwV';
 const $=id=>document.getElementById(id),v=id=>+$(id).value||0,set=(id,t)=>$(id).textContent=t;
 const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
 const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([42.6629,21.1655],8);
