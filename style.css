@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f6f8;color:#1a2530}
+header{background:#f5a623;padding:12px 16px;font-weight:700;font-size:18px}
+#map{height:48vh;width:100%}
+.bar{display:flex;gap:6px;padding:8px;background:#fff}
+.bar input{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+button{padding:8px 12px;border:0;border-radius:6px;background:#1a73e8;color:#fff;font-size:14px}
+button.g{background:#888}
+.card{background:#fff;margin:10px;padding:12px;border-radius:10px;box-shadow:0 1px 3px #0002}
+label{display:block;font-size:13px;margin-top:8px}
+.card input{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+.row,.res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res div{background:#fff7e0;border-radius:8px;padding:10px;text-align:center}
+.res b{display:block;font-size:22px;color:#c77700}
+.res small{font-size:12px}
+.big{grid-column:1/3;background:#e6f4ea!important}
+.big b{color:#1e7e34}
+#warn{color:#b00020;font-size:13px;margin-top:8px}
