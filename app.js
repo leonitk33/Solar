@@ -156,3 +156,12 @@ async function signUp(){
   set('wmsg',r.error?r.error.message:'Linku u dërgua. Hap email-in (edhe Spam) dhe shtyp linkun.');
 }
 if(sb)sb.auth.onAuthStateChange((ev,s)=>{user=(s&&s.user)||null;wl();if(user)hide('welcome')});
+/* Redirect te adresa aktuale */
+async function signUp(){
+  if(!sb)return wl();
+  const e=$('em').value.trim();
+  if(!e)return set('wmsg','Shkruaj email-in.');
+  set('wmsg','Duke dërguar...');
+  const r=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+  set('wmsg',r.error?r.error.message:'Linku u dërgua. Hap email-in (edhe Spam) dhe shtyp linkun.');
+}
